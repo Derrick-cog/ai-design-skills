@@ -1,0 +1,15 @@
+/*
+ * Source for the prebuilt stylesheet shipped as `@suncorp/ui/ui.css`.
+ *
+ * Compiled by `npm run build:css` with tailwind.lib.config.ts (Preflight off),
+ * producing real CSS rules for exactly the utilities these components use — so a
+ * plain React app needs no Tailwind at all.
+ *
+ * Order matters: tokens, then the scoped baseline, then utilities last so that
+ * utilities win on conflicts.
+ */
+
+@import './tokens.css';
+@import './ui-base.css';
+
+@tailwind utilities;

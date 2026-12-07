@@ -1,0 +1,76 @@
+{
+  "name": "@suncorp/ui",
+  "version": "0.1.0",
+  "description": "Small shadcn-style component library: Button, Table/DataTable, and the shared colour standard.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./ui.css": "./dist/ui.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tailwind": {
+      "import": {
+        "types": "./dist/tailwind/preset.d.ts",
+        "default": "./dist/tailwind/preset.js"
+      },
+      "require": {
+        "types": "./dist/tailwind/preset.d.cts",
+        "default": "./dist/tailwind/preset.cjs"
+      }
+    },
+    "./tokens.json": "./tokens.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "tokens.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup && npm run build:css",
+    "build:css": "cp src/styles/tokens.css dist/tokens.css && cp src/styles/globals.css dist/styles.css && tailwindcss -c tailwind.lib.config.ts -i src/styles/ui-entry.css -o dist/ui.css",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "marked": "0.3.6",
+    "tailwind-merge": "^2.6.0"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "tailwindcss": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/marked": "0.3.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^3.4.17",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

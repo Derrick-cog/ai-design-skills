@@ -1,0 +1,75 @@
+/*
+ * Scoped baseline for the prebuilt (no-Tailwind) stylesheet.
+ *
+ * Tailwind's Preflight normally supplies three things our components rely on:
+ *   - `border-style: solid`, because `.border-b` etc. only set border *width*
+ *   - native <button> chrome reset (background, font, padding, cursor)
+ *   - `border-collapse: collapse` on tables
+ *
+ * We ship ui.css without a global reset so it can drop into an existing app, so
+ * these declarations are scoped to the library's own `sui-*` marker classes and
+ * never touch consumer markup.
+ *
+ * Specificity here is (0,1,0) — the same as a Tailwind utility — and this file is
+ * emitted BEFORE @tailwind utilities, so utilities always win on conflicts.
+ * Keep it that way: no IDs, no stacked classes.
+ */
+
+.sui-button {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent;
+  background-image: none;
+  border: 0 solid hsl(var(--border));
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.sui-button:disabled {
+  cursor: default;
+}
+
+.sui-table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  text-indent: 0;
+}
+
+.sui-table :where(thead, tbody, tfoot, tr, th, td) {
+  border: 0 solid hsl(var(--border));
+  padding: 0;
+  text-align: inherit;
+  font-weight: inherit;
+  vertical-align: inherit;
+}
+
+.sui-table :where(caption) {
+  text-align: inherit;
+}
+
+/* Sortable column headers render a <button> inside the table. */
+.sui-table :where(button) {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent;
+  background-image: none;
+  border: 0 solid hsl(var(--border));
+  color: inherit;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.sui-table :where(svg) {
+  display: block;
+  vertical-align: middle;
+}

@@ -1,0 +1,24 @@
+/*
+ * Tailwind entry point — for consuming apps that run Tailwind themselves.
+ *
+ * Pairs with the `@suncorp/ui/tailwind` preset. Apps WITHOUT Tailwind should
+ * import `@suncorp/ui/ui.css` (prebuilt) instead of this file.
+ *
+ * Colour values live in ./tokens.css and are inlined here at build time.
+ */
+
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
